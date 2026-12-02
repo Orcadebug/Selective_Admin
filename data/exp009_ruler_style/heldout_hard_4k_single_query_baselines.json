@@ -1,0 +1,36 @@
+{
+  "baselines": {
+    "first_true": {
+      "accuracy": 0.5087890625,
+      "exact_match": 0.5087890625,
+      "pred_len_mismatch": 0
+    },
+    "latest_any_key_value": {
+      "accuracy": 0.7177734375,
+      "exact_match": 0.7177734375,
+      "pred_len_mismatch": 0
+    },
+    "latest_global_value": {
+      "accuracy": 0.5078125,
+      "exact_match": 0.5078125,
+      "pred_len_mismatch": 0
+    },
+    "latest_true": {
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "pred_len_mismatch": 0
+    },
+    "latest_true_ignore_key": {
+      "accuracy": 0.5576171875,
+      "exact_match": 0.5576171875,
+      "pred_len_mismatch": 0
+    },
+    "majority_true": {
+      "accuracy": 0.51171875,
+      "exact_match": 0.51171875,
+      "pred_len_mismatch": 0
+    }
+  },
+  "num_examples": 1024,
+  "path": "data/exp009_ruler_style/heldout_hard_4k_single_query.jsonl"
+}

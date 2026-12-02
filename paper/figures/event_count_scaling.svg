@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="100%" height="100%" fill="white"/>
+<style>
+  text{font-family:Arial,Helvetica,sans-serif;font-size:14px;fill:#111}.title{font-size:22px;font-weight:bold}.axis{stroke:#333;stroke-width:2}.grid{stroke:#ddd;stroke-width:1}.ideal{stroke:#444;stroke-width:3;stroke-dasharray:6 5;fill:none}.obs{stroke:#1f77b4;stroke-width:4;fill:none}.pt{fill:#1f77b4;stroke:#0b3d67;stroke-width:2}.bad{fill:#d62728;stroke:#7f1d1d;stroke-width:2}.note{font-size:12px;fill:#444}
+</style>
+<text class="title" x="40" y="35">EXP-009 event-count scaling pilot: writes track true events</text>
+<text x="40" y="60" class="note">L4, 400 steps, batch 2, eval_steps 2. W=0 has ideal write rate but incomplete retrieval; W=16/32 are exact small-pilot positives.</text>
+<line class="axis" x1="90" y1="380" x2="820" y2="380"/>
+<line class="axis" x1="90" y1="80" x2="90" y2="380"/>
+<text x="405" y="430">True write events per sequence</text>
+<text x="15" y="250" transform="rotate(-90 15,250)">Write rate</text>
+<line class="grid" x1="90" y1="330" x2="820" y2="330"/><text x="42" y="335">0.002</text>
+<line class="grid" x1="90" y1="260" x2="820" y2="260"/><text x="42" y="265">0.004</text>
+<line class="grid" x1="90" y1="190" x2="820" y2="190"/><text x="42" y="195">0.006</text>
+<line class="grid" x1="90" y1="120" x2="820" y2="120"/><text x="42" y="125">0.008</text>
+<text x="115" y="400">8</text><text x="425" y="400">24</text><text x="750" y="400">40</text>
+<!-- y = 400 - rate/0.009 * 315 approximately -->
+<polyline class="ideal" points="130,333.5 455,210.9 780,100.1"/>
+<polyline class="obs" points="130,333.5 455,210.9 780,100.1"/>
+<circle class="bad" cx="130" cy="333.5" r="8"/><text x="108" y="318">W=0</text><text x="92" y="302" class="note">exact=0.5</text>
+<circle class="pt" cx="455" cy="210.9" r="8"/><text x="432" y="195">W=16</text><text x="420" y="179" class="note">exact=1.0</text>
+<circle class="pt" cx="780" cy="100.1" r="8"/><text x="735" y="85">W=32</text><text x="728" y="69" class="note">exact=1.0</text>
+<rect x="590" y="310" width="250" height="70" fill="#fff" stroke="#bbb"/>
+<line class="ideal" x1="610" y1="330" x2="660" y2="330"/><text x="670" y="335">ideal true-event rate</text>
+<line class="obs" x1="610" y1="355" x2="660" y2="355"/><text x="670" y="360">observed sparse write rate</text>
+</svg>

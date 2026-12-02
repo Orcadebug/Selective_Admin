@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#222}.title{font-size:22px;font-weight:700}.label{font-size:14px}.small{font-size:12px}.axis{stroke:#333;stroke-width:1}.grid{stroke:#ddd;stroke-width:1}.dense{fill:#c44e52}.routed{fill:#4c72b0}.writeDense{fill:#dd8452}.writeRouted{fill:#55a868}</style>
+<text x="540" y="34" class="title" text-anchor="middle">Same-window memory policy contrast (Kaggle P100 pilots)</text>
+<text x="540" y="56" class="small" text-anchor="middle">Dense writes nearly every token and fails exact; routed sparse writes event-rate tokens and remains exact in pilot evals.</text>
+<text x="285.0" y="76" class="label" text-anchor="middle">Exact match</text>
+<line x1="70" y1="420.0" x2="500" y2="420.0" class="grid"/>
+<text x="60" y="424.0" class="small" text-anchor="end">0</text>
+<line x1="70" y1="337.5" x2="500" y2="337.5" class="grid"/>
+<text x="60" y="341.5" class="small" text-anchor="end">0.25</text>
+<line x1="70" y1="255.0" x2="500" y2="255.0" class="grid"/>
+<text x="60" y="259.0" class="small" text-anchor="end">0.5</text>
+<line x1="70" y1="172.5" x2="500" y2="172.5" class="grid"/>
+<text x="60" y="176.5" class="small" text-anchor="end">0.75</text>
+<line x1="70" y1="90.0" x2="500" y2="90.0" class="grid"/>
+<text x="60" y="94.0" class="small" text-anchor="end">1</text>
+<line x1="70" y1="90" x2="70" y2="420" class="axis"/>
+<line x1="70" y1="420" x2="500" y2="420" class="axis"/>
+<rect x="87.7" y="419.5" width="22" height="0.5" class="dense"/>
+<text x="98.7" y="413.5" class="small" text-anchor="middle">0</text>
+<rect x="116.3" y="90.0" width="22" height="330.0" class="routed"/>
+<text x="127.3" y="84.0" class="small" text-anchor="middle">1</text>
+<text x="113.0" y="442" class="small" text-anchor="middle" transform="rotate(25 113.0,442)">EXP-010 4k</text>
+<rect x="173.7" y="419.5" width="22" height="0.5" class="dense"/>
+<text x="184.7" y="413.5" class="small" text-anchor="middle">0</text>
+<rect x="202.3" y="90.0" width="22" height="330.0" class="routed"/>
+<text x="213.3" y="84.0" class="small" text-anchor="middle">1</text>
+<text x="199.0" y="442" class="small" text-anchor="middle" transform="rotate(25 199.0,442)">EXP-010 8k</text>
+<rect x="259.7" y="419.5" width="22" height="0.5" class="dense"/>
+<text x="270.7" y="413.5" class="small" text-anchor="middle">0</text>
+<rect x="288.3" y="90.0" width="22" height="330.0" class="routed"/>
+<text x="299.3" y="84.0" class="small" text-anchor="middle">1</text>
+<text x="285.0" y="442" class="small" text-anchor="middle" transform="rotate(25 285.0,442)">EXP-010 16k</text>
+<rect x="345.7" y="419.5" width="22" height="0.5" class="dense"/>
+<text x="356.7" y="413.5" class="small" text-anchor="middle">0</text>
+<rect x="374.3" y="90.0" width="22" height="330.0" class="routed"/>
+<text x="385.3" y="84.0" class="small" text-anchor="middle">1</text>
+<text x="371.0" y="442" class="small" text-anchor="middle" transform="rotate(25 371.0,442)">EXP-011 hard 4k</text>
+<rect x="431.7" y="419.5" width="22" height="0.5" class="dense"/>
+<text x="442.7" y="413.5" class="small" text-anchor="middle">0</text>
+<rect x="460.3" y="90.0" width="22" height="330.0" class="routed"/>
+<text x="471.3" y="84.0" class="small" text-anchor="middle">1</text>
+<text x="457.0" y="442" class="small" text-anchor="middle" transform="rotate(25 457.0,442)">EXP-011 hard 8k</text>
+<text x="805.0" y="76" class="label" text-anchor="middle">Write rate</text>
+<line x1="590" y1="420.0" x2="1020" y2="420.0" class="grid"/>
+<text x="580" y="424.0" class="small" text-anchor="end">0</text>
+<line x1="590" y1="337.5" x2="1020" y2="337.5" class="grid"/>
+<text x="580" y="341.5" class="small" text-anchor="end">0.25</text>
+<line x1="590" y1="255.0" x2="1020" y2="255.0" class="grid"/>
+<text x="580" y="259.0" class="small" text-anchor="end">0.5</text>
+<line x1="590" y1="172.5" x2="1020" y2="172.5" class="grid"/>
+<text x="580" y="176.5" class="small" text-anchor="end">0.75</text>
+<line x1="590" y1="90.0" x2="1020" y2="90.0" class="grid"/>
+<text x="580" y="94.0" class="small" text-anchor="end">1</text>
+<line x1="590" y1="90" x2="590" y2="420" class="axis"/>
+<line x1="590" y1="420" x2="1020" y2="420" class="axis"/>
+<rect x="607.7" y="90.6" width="22" height="329.4" class="writeDense"/>
+<text x="618.7" y="84.6" class="small" text-anchor="middle">0.998</text>
+<rect x="636.3" y="419.1" width="22" height="0.9" class="writeRouted"/>
+<text x="647.3" y="413.1" class="small" text-anchor="middle">0.0028</text>
+<text x="633.0" y="442" class="small" text-anchor="middle" transform="rotate(25 633.0,442)">EXP-010 4k</text>
+<rect x="693.7" y="90.3" width="22" height="329.7" class="writeDense"/>
+<text x="704.7" y="84.3" class="small" text-anchor="middle">0.999</text>
+<rect x="722.3" y="419.5" width="22" height="0.5" class="writeRouted"/>
+<text x="733.3" y="413.5" class="small" text-anchor="middle">0.0014</text>
+<text x="719.0" y="442" class="small" text-anchor="middle" transform="rotate(25 719.0,442)">EXP-010 8k</text>
+<rect x="779.7" y="90.2" width="22" height="329.8" class="writeDense"/>
+<text x="790.7" y="84.2" class="small" text-anchor="middle">1</text>
+<rect x="808.3" y="419.5" width="22" height="0.5" class="writeRouted"/>
+<text x="819.3" y="413.5" class="small" text-anchor="middle">0.0007</text>
+<text x="805.0" y="442" class="small" text-anchor="middle" transform="rotate(25 805.0,442)">EXP-010 16k</text>
+<rect x="865.7" y="90.6" width="22" height="329.4" class="writeDense"/>
+<text x="876.7" y="84.6" class="small" text-anchor="middle">0.998</text>
+<rect x="894.3" y="419.1" width="22" height="0.9" class="writeRouted"/>
+<text x="905.3" y="413.1" class="small" text-anchor="middle">0.0028</text>
+<text x="891.0" y="442" class="small" text-anchor="middle" transform="rotate(25 891.0,442)">EXP-011 hard 4k</text>
+<rect x="951.7" y="90.3" width="22" height="329.7" class="writeDense"/>
+<text x="962.7" y="84.3" class="small" text-anchor="middle">0.999</text>
+<rect x="980.3" y="419.5" width="22" height="0.5" class="writeRouted"/>
+<text x="991.3" y="413.5" class="small" text-anchor="middle">0.0015</text>
+<text x="977.0" y="442" class="small" text-anchor="middle" transform="rotate(25 977.0,442)">EXP-011 hard 8k</text>
+<rect x="260" y="468" width="16" height="16" class="dense"/>
+<text x="282" y="481" class="small">dense exact/fail</text>
+<rect x="405" y="468" width="16" height="16" class="routed"/>
+<text x="427" y="481" class="small">routed exact</text>
+<rect x="550" y="468" width="16" height="16" class="writeDense"/>
+<text x="572" y="481" class="small">dense write rate</text>
+<rect x="695" y="468" width="16" height="16" class="writeRouted"/>
+<text x="717" y="481" class="small">routed write rate</text>
+<text x="540" y="520" class="small" text-anchor="middle">Caveat: EXP-010/011 are calibrated, synthetic RULER-style, pilot-sized Kaggle evals; use as evidence direction before larger headline runs.</text>
+</svg>

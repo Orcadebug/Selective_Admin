@@ -1,0 +1,99 @@
+{
+  "breakthrough_state": {
+    "blocker": null,
+    "decisions": [
+      {
+        "path": "gpu/results/EXP-009-frozen-weak-kaggle-regen-003/breakthrough_decision.json",
+        "payload": {
+          "best_student": {
+            "accuracy": 1.0,
+            "beats_best_control_accuracy": true,
+            "beats_best_control_exact": true,
+            "best_control": "latest_any_key_value",
+            "best_control_accuracy": 0.7177734375,
+            "best_control_exact_match": 0.015625,
+            "exact_match": 1.0,
+            "frozen_eval_ms_per_row": 3358.304948789062,
+            "ideal_write_rate": 0.002770722696836758,
+            "mean_write_rate": 0.0028140151480329223,
+            "name": "student_teacher_distilled_frozen",
+            "path": "gpu/results/EXP-009-frozen-weak-kaggle-regen-003/student_teacher_distilled_frozen_report.json",
+            "route_exact_event_set_match": 0.84375,
+            "route_f1": 0.9922480620155039,
+            "route_precision": 0.9846153846153847,
+            "route_recall": 1.0,
+            "student_uses_parser_route_target": false,
+            "teacher_label_source": "weak_candidates",
+            "teacher_route_supervision": 0.05
+          },
+          "ok": true,
+          "reason": "Student beats frozen controls and passes configured route-quality gates.",
+          "status": "BREAKTHROUGH_CANDIDATE"
+        }
+      }
+    ],
+    "ok": true,
+    "present": true
+  },
+  "exp013_support": {
+    "claim_boundary": "supporting online synthetic teacher-distillation/generalization evidence only; not frozen JSONL breakthrough",
+    "present": true,
+    "student_min_exact": 1.0,
+    "student_min_query_accuracy": 1.0,
+    "student_min_write_rate": 0.0007220651023089886,
+    "student_seq_lens": [
+      4331,
+      8427,
+      16619
+    ],
+    "task_write_max_query_accuracy": 0.0
+  },
+  "generalization_8k_control_bar": {
+    "accuracy": 0.6875,
+    "exact_match": 0.015625,
+    "name": "latest_any_key_value",
+    "pred_len_mismatch": 0
+  },
+  "next_action": "Prepare final paper package; optional next GPU spend should be limited to one 8k frozen generalization follow-up or one learned-dense baseline only if needed for reviewer-proof.",
+  "overall_status": "BREAKTHROUGH_READY",
+  "package_verifier": {
+    "datasets_checked": 4,
+    "errors": [],
+    "ok": true,
+    "reports_checked": 4,
+    "required_files_checked": 37
+  },
+  "primary_4k_control_bar": {
+    "accuracy": 0.7177734375,
+    "exact_match": 0.015625,
+    "name": "latest_any_key_value",
+    "pred_len_mismatch": 0
+  },
+  "requirements": [
+    {
+      "evidence": "Frozen weak-candidate student breakthrough decision is present and ok; student_uses_parser_route_target=false.",
+      "requirement": "weaken/remove privileged parser-style route supervision",
+      "status": "met"
+    },
+    {
+      "evidence": "verifier ok=True; datasets=4; reports=4; protocol=exp009_ruler_style_frozen_v1",
+      "requirement": "frozen benchmark-style JSONL evaluation protocol",
+      "status": "met"
+    },
+    {
+      "evidence": "4k best non-privileged control is latest_any_key_value acc=0.7177734375 exact=0.015625; budget-matched random/first/last/even/query-key sparse controls and cheap chunk-memory 64/256 controls are locked. Learned dense runner exists but should only spend GPU after student promise or reviewer need.",
+      "requirement": "stronger fair baselines",
+      "status": "partly_met"
+    },
+    {
+      "evidence": "EXP-013 online synthetic teacher-distilled student reaches exact/query 1.0 through ~16k, but not frozen JSONL.",
+      "requirement": "one clean generalization jump",
+      "status": "supporting_only"
+    },
+    {
+      "evidence": "Breakthrough report includes predicted-route write-rate and route precision/recall/F1/exact-set audit plus dense Python wall-clock including router/write accounting; this is narrow accounting, not an optimized sparse-kernel speed claim.",
+      "requirement": "real narrow efficiency / predicted-route accounting",
+      "status": "instrumented_not_proven"
+    }
+  ]
+}

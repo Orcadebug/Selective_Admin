@@ -1,0 +1,81 @@
+{
+  "baselines": {
+    "budget_matched_evenly_spaced_sparse": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "budget_matched_first_candidate_sparse": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "budget_matched_last_candidate_sparse": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "budget_matched_query_key_last_sparse": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "budget_matched_random_sparse": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "chunk_memory_256": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "chunk_memory_64": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "first_true": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "latest_any_key_value": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "latest_global_value": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "latest_true": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "latest_true_ignore_key": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    },
+    "majority_true": {
+      "accuracy": 0.0,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 128
+    }
+  },
+  "claim_boundary": "Fixed EXP-009 RULER-style JSONL protocol; not official RULER benchmark scoring.",
+  "dataset": "data/exp009_ruler_style/heldout_ruler_official_4k.jsonl",
+  "dataset_sha256": "699731bfd33efa8b9e489a4f7e06a5f20604d2e370cbb7372d984ec97b5b19f9",
+  "protocol": "exp009_ruler_style_frozen_v1",
+  "validation": {
+    "errors": [],
+    "is_single_query_file": false,
+    "num_outputs": 128,
+    "num_rows": 128,
+    "single_query_rows": 0,
+    "valid": true
+  }
+}

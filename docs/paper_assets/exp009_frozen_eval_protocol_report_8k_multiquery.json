@@ -1,0 +1,81 @@
+{
+  "baselines": {
+    "budget_matched_evenly_spaced_sparse": {
+      "accuracy": 0.384765625,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "budget_matched_first_candidate_sparse": {
+      "accuracy": 0.134765625,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "budget_matched_last_candidate_sparse": {
+      "accuracy": 0.611328125,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "budget_matched_query_key_last_sparse": {
+      "accuracy": 0.65625,
+      "exact_match": 0.015625,
+      "pred_len_mismatch": 0
+    },
+    "budget_matched_random_sparse": {
+      "accuracy": 0.373046875,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "chunk_memory_256": {
+      "accuracy": 0.5,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "chunk_memory_64": {
+      "accuracy": 0.5,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "first_true": {
+      "accuracy": 0.5078125,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "latest_any_key_value": {
+      "accuracy": 0.6875,
+      "exact_match": 0.015625,
+      "pred_len_mismatch": 0
+    },
+    "latest_global_value": {
+      "accuracy": 0.5078125,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "latest_true": {
+      "accuracy": 1.0,
+      "exact_match": 1.0,
+      "pred_len_mismatch": 0
+    },
+    "latest_true_ignore_key": {
+      "accuracy": 0.564453125,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    },
+    "majority_true": {
+      "accuracy": 0.5078125,
+      "exact_match": 0.0,
+      "pred_len_mismatch": 0
+    }
+  },
+  "claim_boundary": "Fixed EXP-009 RULER-style JSONL protocol; not official RULER benchmark scoring.",
+  "dataset": "data/exp009_ruler_style/heldout_hard_8k.jsonl",
+  "dataset_sha256": "29d4e8a3d25c13425f7c4231a36f21e59a85f1a1f8f63d1243927758a9f5ccd3",
+  "protocol": "exp009_ruler_style_frozen_v1",
+  "validation": {
+    "errors": [],
+    "is_single_query_file": false,
+    "num_outputs": 512,
+    "num_rows": 64,
+    "single_query_rows": 0,
+    "valid": true
+  }
+}

@@ -1,0 +1,285 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\title{Reducing Destructive Interference in Delta-Rule Memory with Selective Write Admission}
+\author{Draft for internal research planning}
+\date{\today}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recurrent-memory token mixers such as Gated DeltaNet/KDA-style models update compressed fast memory at every token, even when long streams contain sparse information-bearing events separated by distractors. We study temporal sparsification of recurrent memory writes: a contextual route decides when to mutate recurrent memory, so update work scales with event count rather than sequence length. In a corrected online-overwrite synthetic benchmark with decoys and value-token distractors, a calibrated sparse mini-KDA bridge achieves exact retrieval at sequence length 4175 over 128 held-out sequences / 1024 query decisions while writing at rate 0.00386, close to the 12-event oracle rate 0.00287. Random matched-write and no-context payload baselines fail. A task-specific sparse execution benchmark reaches approximately 264x speedup at length 4151 with exact logits versus dense event-gated computation, under the important caveat that it uses identity retention and known event/query positions. A teacher-student pilot transfers the calibrated route to a student using teacher gate outputs rather than direct parser labels, and a closer channelwise-beta FG2-style bridge reproduces the sparse-write result while beta-only thresholding over-writes. A RULER-style mutable key--value transfer benchmark with naturalized templates, decoys, overwrites, and value distractors is exact at 4k across three seeds (0/48 sequence failures, 0/384 query failures) and has an 8k exact pilot with ideal event-count writes; a harder negated/hypothetical decoy stress test is also exact at 4k. Predicted-route sparse timing gives about 2x total speedup including router scan, but exact predicted-route execution remains open. These results support temporal write sparsification as a promising architectural direction, while label-free route discovery and official chunkwise FG2-GDN integration remain open.
+\end{abstract}
+
+\section{Introduction}
+Long-context recurrent-memory architectures reduce the cost of attending to long histories by maintaining compressed state. However, many such models still execute recurrent memory updates at every token. This is wasteful for streams where useful facts, overwrites, or regime changes are sparse. We ask whether recurrent memory updates can be made event-triggered: process the stream, but mutate long-lived associative memory only at contextual write events.
+
+The current paper draft focuses on a controlled but reviewer-auditable setting. We implement a mini learned-alpha KDA-like residual token mixer and evaluate corrected online overwrites with decoys. The contribution is not a generic language-model speedup. The supported claim is narrower: in event-structured streams, calibrated contextual routing can preserve exact recurrent-memory retrieval while reducing memory writes to near the true event count.
+
+\section{Method}
+A dense delta memory updates a recurrent key--value matrix at each token. In simplified form,
+\begin{equation}
+S_t = \alpha_t S_{t-1} + \beta_t k_t (v_t - k_t^\top S_{t-1})^\top.
+\end{equation}
+Temporal write sparsification adds a route $g_t \in [0,1]$ and thresholds it at inference:
+\begin{equation}
+S_t = \alpha_t S_{t-1} + g_t \beta_t k_t (v_t - k_t^\top S_{t-1})^\top.
+\end{equation}
+The central distinction from ordinary gated delta updates is that $g_t$ is trained to be thresholdable and budgeted, so non-event updates can be skipped by an implementation.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/method_diagram.svg}
+\caption{Dense recurrent memories update at every token; temporal sparsification mutates memory only at contextual events.}
+\end{figure}
+
+\section{Benchmark}
+The EXP-007 task uses contextual control-language events: \texttt{REMEMBER slot IS value} writes, while \texttt{MENTION slot IS value} and \texttt{REMEMBER slot MAYBE value} are decoys. Online overwrites require later queries to return the latest value.
+
+EXP-009 is a more recognizable RULER-style mutable key--value variant. True writes use templates such as \texttt{THE VALUE OF KEY K IS V}; decoys include \texttt{THE VALUE OF KEY K MIGHT V}, \texttt{MENTIONED KEY K WITH VALUE V}, and in the harder stress setting negated/hypothetical same-length variants such as \texttt{THE VALUE OF KEY K NOT V}. Queries ask \texttt{WHAT IS VALUE OF KEY K ?}. The benchmark remains synthetic and tokenized, but it is designed to address whether the mechanism transfers beyond the custom EXP-007 grammar.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/task_diagram.svg}
+\caption{Corrected overwrite/decoy benchmark. The route must distinguish contextual write role from value-token identity.}
+\end{figure}
+
+\section{Results}
+\subsection{Corrected 4k retrieval}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Run/model & Eval sample & Exact & Query acc & Failures & Write rate \\
+\midrule
+run-024 sparse & 8 seq/64 q & 1.000 & 1.000 & 0/8, 0/64 & 0.00377 \\
+run-025 sparse & 8 seq/64 q & 1.000 & 1.000 & 0/8, 0/64 & 0.00368 \\
+run-026 sparse & 8 seq/64 q & 1.000 & 1.000 & 0/8, 0/64 & 0.00395 \\
+run-029 sparse & 128 seq/1024 q & 1.000 & 1.000 & 0/128, 0/1024 & 0.00386 \\
+run-029 random & 128 seq/1024 q & 0.000 & 0.0195 & 128/128 & 0.00284 \\
+run-029 payload-only & 128 seq/1024 q & 0.000 & 0.5527 & 128/128 & 0.24909 \\
+\bottomrule
+\end{tabular}
+\caption{Corrected 4k benchmark at seq\_len4175. Oracle event write rate is 12/4175 = 0.00287. Rule-of-three upper bound for run-029 zero sequence failures is about 2.3\%.}
+\end{table}
+
+\subsection{Route ablation}
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Route combine & Exact & Query acc & Write rate \\
+\midrule
+beta\_only & 0.9167 & 0.9896 & 0.3058 \\
+router\_only & 1.0000 & 1.0000 & 0.0264 \\
+router\_beta & 1.0000 & 1.0000 & 0.0264 \\
+\bottomrule
+\end{tabular}
+\caption{EXP-007-run-016. Native beta thresholding over-writes; contextual route is the decisive component.}
+\end{table}
+
+
+\subsection{Closer FG2-style channelwise-beta bridge}
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model/route & Seq len & Exact & Query acc & Write rate \\
+\midrule
+dense\_fg2 & 2127 & 0.2500 & 0.8438 & 0.99624 \\
+calibrated sparse & 2127 & 1.0000 & 1.0000 & 0.00749 \\
+dense\_fg2 & 4175 & 0.0625 & 0.8125 & 0.99808 \\
+calibrated sparse & 4175 & 1.0000 & 1.0000 & 0.00377 \\
+EXP-008 sparse 3-seed aggregate & 4175 & 1.0000 & 1.0000 & 0.00378 \\
+beta\_only & 4175 & 0.4375 & 0.9219 & 0.25988 \\
+router\_beta & 4175 & 1.0000 & 1.0000 & 0.00383 \\
+\bottomrule
+\end{tabular}
+\caption{EXP-008 closer FG2-style sequential bridge with channelwise beta and FG2-like key scaling. Sparse temporal routing composes with channelwise beta; beta magnitude alone is not a sparse event selector. The 3-seed aggregate has 0/48 sequence failures and 0/384 query failures at seq\_len4175.}
+\end{table}
+
+\subsection{Teacher-student route transfer}
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Model & Seq len & Exact & Query acc & Write rate \\
+\midrule
+teacher calibrated & 4175 & 1.0000 & 1.0000 & 0.00385 \\
+student teacher-distilled & 4175 & 1.0000 & 1.0000 & 0.00386 \\
+task+write only & 4175 & 0.0000 & 0.0078 & 0.00963 \\
+\bottomrule
+\end{tabular}
+\caption{EXP-007-run-041. A student trained on teacher gate outputs matches the calibrated teacher; the teacher still uses parser-derived route labels, so this is route transfer rather than label-free discovery.}
+\end{table}
+
+
+
+\subsection{RULER-style mutable key--value transfer}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Run/setting & Seq len & Exact & Query acc & Failures & Write rate \\
+\midrule
+2k router-only & 2227 & 1.0000 & 1.0000 & 0/16, 0/128 & 0.00539 \\
+4k router-only aggregate & 4275 & 1.0000 & 1.0000 & 0/48, 0/384 & 0.00287 \\
+4k dense baseline & 4275 & 0.0000 & 0.7109 & 16/16, 37/128 & 0.99813 \\
+4k beta-only & 4275 & 0.5000 & 0.9062 & 8/16, 12/128 & 0.29336 \\
+8k router-only pilot & 8371 & 1.0000 & 1.0000 & 0/8, 0/64 & 0.00143 \\
+4k hard-decoy router-only & 4331 & 1.0000 & 1.0000 & 0/16, 0/128 & 0.00283 \\
+4k hard-decoy dense & 4331 & 0.0000 & 0.5000 & 16/16, 64/128 & 0.99815 \\
+4k hard-decoy beta-only & 4331 & 0.0000 & 0.0156 & 16/16, 126/128 & 0.00000 \\
+\bottomrule
+\end{tabular}
+\caption{EXP-009 RULER-style mutable key--value transfer. The 4k aggregate combines seeds 127, 130, and 131. The 8k row is a single-seed pilot. Hard-decoy rows use extra negated/hypothetical decoys, doubled decoys, and 50\% value-token distractors. Claims remain bounded to synthetic tokenized templates with calibrated routing.}
+\end{table}
+
+
+
+\subsection{Route-supervision boundary}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Route supervision & Seq len & Exact & Query acc & Write rate & Gate on value \\
+\midrule
+0.2 & 4331 & 1.0000 & 1.0000 & 0.00277 & 1.0000 \\
+0.2 & 8427 & 1.0000 & 1.0000 & 0.00142 & 1.0000 \\
+0.0 & 4331 & 0.0000 & 0.0000 & 0.00358 & 0.0000 \\
+0.0 & 8427 & 0.0000 & 0.0000 & 0.00249 & 0.0000 \\
+\bottomrule
+\end{tabular}
+\caption{EXP-012-run-001 route-supervision ablation on the hard-decoy 4k/8k setting. Removing route supervision keeps the model sparse but gates no true value tokens and collapses retrieval. This supports the claim boundary: current reliability comes from correct calibrated/supervised memory admission, not label-free route discovery or sparsity alone.}
+\end{table}
+
+\subsection{RULER-style teacher-gate route transfer}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Model & Seq len & Exact & Query acc & Write rate \\
+\midrule
+teacher calibrated & 2227 & 1.0000 & 1.0000 & 0.00539 \\
+student teacher-distilled & 2227 & 1.0000 & 1.0000 & 0.00539 \\
+task+write no-route-label & 2227 & 0.0000 & 0.0000 & 0.00000 \\
+\bottomrule
+\end{tabular}
+\caption{EXP-009-run-006 on an L4 GPU. The student is trained from teacher gate outputs rather than parser route labels and matches the calibrated teacher on the 2k RULER-style template benchmark; the no-route-label task+write control collapses. This is route transfer, not label-free route discovery, because the teacher is still parser-calibrated.}
+\end{table}
+
+
+
+\subsection{Hard 16k sparse robustness and route transfer}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Run/setting & Model & Seq len & Exact & Failures & Write rate \
+\midrule
+EXP-013 hard 16k & calibrated sparse & 16619 & 1.0000 & 0/8 seq, 0/64 q & 0.000722 \
+EXP-013 hard transfer 4k & student teacher-distilled & 4331 & 1.0000 & 0/4 seq, 0/32 q & 0.002771 \
+EXP-013 hard transfer 8k & student teacher-distilled & 8427 & 1.0000 & 0/4 seq, 0/32 q & 0.001424 \
+EXP-013 hard transfer 16k & student teacher-distilled & 16619 & 1.0000 & 0/4 seq, 0/32 q & 0.000722 \
+EXP-013 hard no-route 16k & task+write & 16619 & 0.0000 & 4/4 seq, 32/32 q & 0.000105 \
+\bottomrule
+\end{tabular}
+\caption{EXP-013-run-001/002 hard-decoy upgrade results on Kaggle P100. Calibrated sparse admission is exact at hard 16k with write rate matching the 12-event ideal. In the teacher-transfer pilot, the student receives teacher gate targets rather than parser route labels and remains exact through hard 16k, while the task+write no-route-label control fails. This is route transfer from a calibrated teacher, not label-free routing or official RULER scoring.}
+\end{table}
+
+\subsection{Same-window memory-policy span pilot}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Run/setting & Policy & Seq len & Exact & Query acc & Write rate \\
+\midrule
+EXP-010 4k & dense all-token & 4275 & 0.0000 & 0.5000 & 0.99813 \\
+EXP-010 4k & routed sparse & 4275 & 1.0000 & 1.0000 & 0.00281 \\
+EXP-010 8k & dense all-token & 8371 & 0.0000 & 0.5000 & 0.99904 \\
+EXP-010 8k & routed sparse & 8371 & 1.0000 & 1.0000 & 0.00143 \\
+EXP-010 16k & dense all-token & 16563 & 0.0000 & 0.3750 & 0.99952 \\
+EXP-010 16k & routed sparse & 16563 & 1.0000 & 1.0000 & 0.00072 \\
+EXP-010 4/8/16 larger eval & dense all-token & 4275/8371/16563 & 0/24 seq & 91/192 & 0.998/0.999/1.000 \\
+EXP-010 4/8/16 larger eval & routed sparse & 4275/8371/16563 & 24/24 seq & 192/192 & 0.00281/0.00143/0.00073 \\
+EXP-011 hard 4k & dense all-token & 4331 & 0.0000 & 0.1875 & 0.99815 \\
+EXP-011 hard 4k & routed sparse & 4331 & 1.0000 & 1.0000 & 0.00277 \\
+EXP-011 hard 8k & dense all-token & 8427 & 0.0000 & 0.1875 & 0.99905 \\
+EXP-011 hard 8k & routed sparse & 8427 & 1.0000 & 1.0000 & 0.00148 \\
+EXP-011 hard 4-seed agg. & dense all-token & 4331/8427 & 0/16 seq & 41/128 & 0.998/0.999 \\
+EXP-011 hard 4-seed agg. & routed sparse & 4331/8427 & 16/16 seq & 128/128 & 0.00280/0.00154 \\
+EXP-011 hard larger eval & dense all-token & 4331/8427 & 0/16 seq & 65/128 & 0.998/0.999 \\
+EXP-011 hard larger eval & routed sparse & 4331/8427 & 15/16 seq & 127/128 & 0.00280/0.00147 \\
+\bottomrule
+\end{tabular}
+\caption{Kaggle P100 pilot evidence for the central memory-admission thesis. Dense and routed policies see the same windows, but dense all-token mutation writes nearly every token and fails exact while calibrated routed sparse writes near the true event-count rate and remains exact. EXP-011 adds hard decoy templates, doubled decoys, and 50\% value-token distractors. EXP-010-run-005 adds the 16k same-window dense baseline: dense fails exact at seq_len16563 while writing 0.99952 of tokens, whereas routed sparse is exact with write rate 12/16563. EXP-010-run-006 repeats the 4k/8k/16k contrast with eight eval sequences per span: dense fails exact on 24/24 sequences and 101/192 query decisions, while routed sparse has 0/24 sequence failures and 0/192 query failures. The four-seed aggregate combines EXP-011-run-001/002: dense fails 16/16 eval sequences and 87/128 query decisions, while routed sparse has 0/16 sequence failures and 0/128 query failures. EXP-011-run-003 increases hard-decoy eval size for one seed; dense again fails all 16 sequences, while routed sparse has one 8k sequence/query failure (15/16 sequence exact, 127/128 query correct), so hard-decoy claims should be stated as near-perfect rather than absolute at larger eval. These are synthetic RULER-style calibrated results, not official benchmark scores.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/exp010_exp011_policy_contrast.svg}
+\caption{Pilot same-window memory-policy contrast at 4k/8k/16k. Bigger windows alone do not ensure reliability when recurrent memory is mutated by nearly every token; controlling memory admission keeps writes near the event count and preserves exact retrieval in these calibrated RULER-style pilots.}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/reliability_scaling_summary.svg}
+\caption{Reliability and write-rate scaling summary from EXP-010-run-006 and EXP-011-run-003. Dense all-token mutation has 100\% sequence-failure rate in the plotted same-window pilots while writing nearly every token; routed sparse keeps event-rate writes and low failure rates, with one hard 8k routed failure in the larger hard-decoy eval.}
+\end{figure}
+
+\subsection{Event-count scaling pilot}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Run & W & True writes & Seq len & Exact & Query acc & Write rate \\
+\midrule
+EXP-009-run-007 & 0 & 8 & 4219 & 0.5000 & 0.8125 & 0.00190 \\
+EXP-009-run-007 & 16 & 24 & 4443 & 1.0000 & 1.0000 & 0.00540 \\
+EXP-009-run-007 & 32 & 40 & 4667 & 1.0000 & 1.0000 & 0.00857 \\
+\bottomrule
+\end{tabular}
+\caption{Credit-conservative L4 pilot varying overwrite/event count W in EXP-009. For W=16 and W=32, retrieval remains exact and write rate matches true event count (24/4443 and 40/4667). W=0 has ideal write rate but fails half the eval sequences under the short pilot, so this is partial event-count scaling evidence rather than a closed result.}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/event_count_scaling.svg}
+\caption{Observed sparse write rate overlays the true event-count rate for W=0/16/32 in EXP-009-run-007. The red W=0 point marks a retrieval failure despite ideal routing rate; W=16/32 are exact.}
+\end{figure}
+
+\subsection{Sparse execution}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\linewidth]{figures/sparse_timing_summary.svg}
+\caption{Task-specific sparse execution. Caveat: identity alpha and known event/query positions; exact versus dense event-gated reference, not generic LM inference acceleration.}
+\end{figure}
+
+Predicted-route sparse execution has also been implemented. In EXP-007-run-038--040, the model router selects write positions and the sparse path handles ragged predicted events. Including router scan overhead, the current Python implementation obtains roughly 2x total speedup at seq\_len4175, but threshold and top-k selection introduce false positives or false negatives and do not exactly match dense event-gated logits. We therefore report known-position timing as an upper-bound/component result and predicted-route timing as an honest intermediate system result.
+
+\section{Related Work}
+Efficient long-context modeling includes sparse attention patterns, linear/recurrent attention, SSMs, memory-augmented Transformers, conditional computation, and token pruning. Sparse-attention Transformers such as Longformer and BigBird reduce attention connectivity (Beltagy et al., 2020; Zaheer et al., 2020). Linear attention and fast-weight views produce recurrent key--value state updates (Katharopoulos et al., 2020; Schlag et al., 2021), while RetNet develops recurrent retention mechanisms (Sun et al., 2023). S4 and Mamba use structured and selective state-space recurrences (Gu et al., 2022; Gu and Dao, 2023; Dao and Gu, 2024). These models are efficient, but recurrent state updates are usually evaluated every timestep.
+
+Delta-rule and gated-delta/KDA/FG2-GDN models are closest to our setting: they improve how each memory write is parameterized. We instead study when memory should be mutated. Conditional-computation systems such as sparsely-gated MoE, Switch Transformer, and GShard route tokens to experts (Shazeer et al., 2017; Fedus et al., 2021; Lepikhin et al., 2021). Token-pruning methods such as DynamicViT and Token Merging reduce the sequence processed downstream (Rao et al., 2021; Bolya et al., 2023). Our method differs by preserving stream processing while sparsifying persistent memory admission.
+
+\section{Limitations and Next Steps}
+The strongest limitations are: (1) EXP-008 is closer to FG2-GDN through channelwise beta, but remains a sequential prototype rather than the official chunkwise FG2-GDN implementation; (2) headline routing is ultimately calibrated from visible event syntax, although teacher-student route transfer is now demonstrated; (3) exact sparse timing uses identity alpha and known event/query positions, while predicted-route timing is only approximate; (4) EXP-009 is RULER-style and more recognizable, but still synthetic tokenized templates rather than an official RULER/LongBench score. The next experiments should target official FG2-GDN/KDA integration, label-free or weaker semantic route learning, standard benchmark variants, and optimized end-to-end sparse accounting. To conserve GPU credits, future runs should use no idle sessions, cheaper GPUs for pilots, and A100 only for short headline or scale runs.
+
+\appendix
+\section{Reproducibility Checklist}
+Exact commands and outputs are stored in \texttt{gpu/results/}. See \texttt{docs/paper\_assets/reproducibility\_appendix.md}. Future headline runs include local code hashes and remote Python/Torch/CUDA/GPU metadata; run-032 validates this format.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

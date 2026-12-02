@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+gpu/results/*.tmp
+
+# Local orchestration output and machine/session state.
+codex_outputs/
+gpu/results/
+gpu/missions/done/
+gpu/missions/cancelled/
+gpu/status/
+tmp/
+.commandcode/
+
+# Large generated datasets/checkpoints are not part of the public showcase.
+data/exp009_ruler_style/*.pt
+data/exp009_ruler_style/*single_query*.jsonl
+data/exp009_ruler_style/heldout_hard_*.jsonl
+data/exp009_ruler_style/train_*.jsonl
+papers/*.pdf
+paper_ingredients/
+paper/*.pdf
+paper/full_draft_v1.log

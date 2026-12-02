@@ -1,0 +1,13 @@
+{
+  "breakthrough_decision": null,
+  "checkpoints": [],
+  "env_probe": null,
+  "exists": false,
+  "predictions": [],
+  "proof_summary": null,
+  "recommendation": "NO_RECOVERABLE_ARTIFACTS: if GPU is available, a fresh small run may be needed.",
+  "reports": [],
+  "run_dir": "./gpu/results/EXP-009-frozen-teacher-distill-weak-candidates-rs005",
+  "run_state": null,
+  "summary": null
+}

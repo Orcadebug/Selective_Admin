@@ -1,0 +1,110 @@
+[
+  {
+    "block": 0,
+    "exact_match": 1.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.0,
+    "gate_on_value": 1.0,
+    "model": "student_teacher_distilled",
+    "query_accuracy": 1.0,
+    "seq_len": 4331,
+    "train_ms_per_step": null,
+    "write_rate": 0.002770722610875964
+  },
+  {
+    "block": 0,
+    "exact_match": 1.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.0,
+    "gate_on_value": 1.0,
+    "model": "student_teacher_distilled",
+    "query_accuracy": 1.0,
+    "seq_len": 8427,
+    "train_ms_per_step": null,
+    "write_rate": 0.0014239943120628595
+  },
+  {
+    "block": 0,
+    "exact_match": 1.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.0,
+    "gate_on_value": 1.0,
+    "model": "student_teacher_distilled",
+    "query_accuracy": 1.0,
+    "seq_len": 16619,
+    "train_ms_per_step": null,
+    "write_rate": 0.0007220651023089886
+  },
+  {
+    "block": 0,
+    "exact_match": 0.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 5.815305848955177e-05,
+    "gate_on_value": 0.0,
+    "model": "task_write",
+    "query_accuracy": 0.0,
+    "seq_len": 4331,
+    "train_ms_per_step": null,
+    "write_rate": 5.772338772658259e-05
+  },
+  {
+    "block": 0,
+    "exact_match": 0.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.00011911852379853372,
+    "gate_on_value": 0.0,
+    "model": "task_write",
+    "query_accuracy": 0.0,
+    "seq_len": 8427,
+    "train_ms_per_step": null,
+    "write_rate": 0.00011866619206557516
+  },
+  {
+    "block": 0,
+    "exact_match": 0.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.00010550431034062058,
+    "gate_on_value": 0.0,
+    "model": "task_write",
+    "query_accuracy": 0.0,
+    "seq_len": 16619,
+    "train_ms_per_step": null,
+    "write_rate": 0.00010530116196605377
+  },
+  {
+    "block": 0,
+    "exact_match": 1.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.0,
+    "gate_on_value": 1.0,
+    "model": "teacher_calibrated",
+    "query_accuracy": 1.0,
+    "seq_len": 4331,
+    "train_ms_per_step": null,
+    "write_rate": 0.002770722610875964
+  },
+  {
+    "block": 0,
+    "exact_match": 1.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.0,
+    "gate_on_value": 1.0,
+    "model": "teacher_calibrated",
+    "query_accuracy": 1.0,
+    "seq_len": 8427,
+    "train_ms_per_step": null,
+    "write_rate": 0.0014239943120628595
+  },
+  {
+    "block": 0,
+    "exact_match": 1.0,
+    "file": "EXP-013-run-002.md",
+    "gate_on_distractor": 0.0,
+    "gate_on_value": 1.0,
+    "model": "teacher_calibrated",
+    "query_accuracy": 1.0,
+    "seq_len": 16619,
+    "train_ms_per_step": null,
+    "write_rate": 0.0007220651023089886
+  }
+]

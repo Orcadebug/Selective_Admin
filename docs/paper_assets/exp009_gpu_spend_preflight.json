@@ -1,0 +1,17 @@
+{
+  "allow_fresh_gpu": false,
+  "colab": {
+    "active_sessions": false,
+    "checked": true,
+    "output": "[colab] No active sessions found on server.",
+    "returncode": 0
+  },
+  "decision": "STOP_AUDIT_EXISTING_BREAKTHROUGH",
+  "inspection_recommendation": "NO_RECOVERABLE_ARTIFACTS: if GPU is available, a fresh small run may be needed.",
+  "next_command_if_allowed": null,
+  "objective_status": "BREAKTHROUGH_READY",
+  "reasons": [
+    "objective audit already reports a breakthrough-ready artifact"
+  ],
+  "run_dir": "gpu/results/EXP-009-frozen-teacher-distill-weak-candidates-rs005"
+}
